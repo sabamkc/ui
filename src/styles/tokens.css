@@ -1,0 +1,50 @@
+/*
+ * Design tokens for @sabamkc/ui. Components read these variables and never
+ * hard-code colours, so light and dark modes stay consistent.
+ *
+ * Contrast (WCAG 2.2): text on background and surface is at least 4.5:1 in
+ * both modes. Borders and focus rings are at least 3:1 against their background.
+ *
+ * Light mode: text 17.06 on bg; muted 7.24 on bg; primary text 6.70 on primary;
+ * error 6.47, success 5.02 and info 5.93 on surface; border 4.76 on surface;
+ * focus 6.41 on bg.
+ * Dark mode: text 16.30 on bg; muted 12.02 on bg; primary text 7.02 on primary;
+ * error 7.71, success 10.42 and info 8.77 on surface; border 3.07 on surface;
+ * focus 9.90 on bg.
+ */
+:root {
+  --ui-color-bg: #f8fafc;
+  --ui-color-surface: #ffffff;
+  --ui-color-text: #0f172a;
+  --ui-color-text-muted: #475569;
+  --ui-color-border: #64748b;
+  --ui-color-primary: #1d4ed8;
+  --ui-color-primary-text: #ffffff;
+  --ui-color-focus: #1d4ed8;
+  --ui-color-error: #b91c1c;
+  --ui-color-success: #15803d;
+  --ui-color-info: #0369a1;
+
+  --ui-radius: 0.5rem;
+  --ui-space-1: 0.25rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 1rem;
+  --ui-space-4: 1.5rem;
+  --ui-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-color-bg: #0f172a;
+    --ui-color-surface: #1e293b;
+    --ui-color-text: #f1f5f9;
+    --ui-color-text-muted: #cbd5e1;
+    --ui-color-border: #64748b;
+    --ui-color-primary: #60a5fa;
+    --ui-color-primary-text: #0f172a;
+    --ui-color-focus: #93c5fd;
+    --ui-color-error: #fca5a5;
+    --ui-color-success: #86efac;
+    --ui-color-info: #7dd3fc;
+  }
+}
