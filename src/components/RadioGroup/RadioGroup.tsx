@@ -1,0 +1,52 @@
+import type { Option } from '../../types'
+import { describedBy } from '../FormField/describedBy'
+
+export interface RadioGroupProps {
+  name: string
+  legend: string
+  options: Option[]
+  value: string | null
+  onChange: (value: string) => void
+  hint?: string
+  error?: string
+  required?: boolean
+}
+
+/**
+ * Radio buttons where the user picks one option. The fieldset is named by its
+ * legend, and the hint and error are linked to the fieldset.
+ */
+export function RadioGroup({
+  name,
+  legend,
+  options,
+  value,
+  onChange,
+  hint,
+  error,
+  required = false,
+}: RadioGroupProps) {
+  return (
+    <fieldset aria-describedby={describedBy(name, hint, error)}>
+      <legend>
+        {legend}
+        {required && <span> (required)</span>}
+      </legend>
+      {hint && <p id={`${name}-hint`}>{hint}</p>}
+      {options.map((option) => (
+        <label key={option.value}>
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={option.value === value}
+            onChange={() => onChange(option.value)}
+            required={required}
+          />
+          {option.label}
+        </label>
+      ))}
+      {error && <p id={`${name}-error`}>{error}</p>}
+    </fieldset>
+  )
+}
