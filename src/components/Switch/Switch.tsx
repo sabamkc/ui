@@ -1,3 +1,5 @@
+import '../../styles/controls.css'
+
 export interface SwitchProps {
   id: string
   label: string
@@ -7,11 +9,12 @@ export interface SwitchProps {
 
 /**
  * An on/off control. It is a native checkbox with role="switch", so the browser
- * handles the keyboard, and the label sits after the switch.
+ * handles the keyboard, and the label sits after the switch. CSS draws it as a
+ * track with a knob.
  */
 export function Switch({ id, label, checked, onChange }: SwitchProps) {
   return (
-    <div>
+    <div className="ui-switch">
       <input
         id={id}
         type="checkbox"

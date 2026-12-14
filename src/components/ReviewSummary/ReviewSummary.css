@@ -27,3 +27,10 @@
 .ui-review-section dd {
   margin: 0;
 }
+
+/* The Change link is 44px tall, whatever element the app's renderLink returns. */
+.ui-review-section__actions > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

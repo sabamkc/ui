@@ -28,7 +28,8 @@ function defaultRenderLink({ href, children }: { href: string; children: ReactNo
  * reader users can tell the links apart.
  *
  * `renderLink` lets the app supply its router's link. By default the library renders a
- * plain anchor, so it does not depend on any router.
+ * plain anchor, so it does not depend on any router. The Change link is styled by its
+ * wrapper, so an app link gets the same 44px size as the default one.
  */
 export function ReviewSummary({ sections, renderLink = defaultRenderLink }: ReviewSummaryProps) {
   const baseId = useId()
@@ -49,14 +50,16 @@ export function ReviewSummary({ sections, renderLink = defaultRenderLink }: Revi
                 </div>
               ))}
             </dl>
-            {renderLink({
-              href: section.changeHref,
-              children: (
-                <>
-                  Change <span className="ui-sr-only">{section.title}</span>
-                </>
-              ),
-            })}
+            <div className="ui-review-section__actions">
+              {renderLink({
+                href: section.changeHref,
+                children: (
+                  <>
+                    Change <span className="ui-sr-only">{section.title}</span>
+                  </>
+                ),
+              })}
+            </div>
           </section>
         )
       })}

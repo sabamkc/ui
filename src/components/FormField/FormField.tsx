@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import '../../styles/controls.css'
 
 export interface FormFieldProps {
   inputId: string
@@ -28,8 +29,16 @@ export function FormField({
         {required && <span> (required)</span>}
       </label>
       {children}
-      {hint && <p id={`${inputId}-hint`}>{hint}</p>}
-      {error && <p id={`${inputId}-error`}>{error}</p>}
+      {hint && (
+        <p id={`${inputId}-hint`} className="ui-field-hint">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p id={`${inputId}-error`} className="ui-field-error">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import type { Option } from '../../types'
 import { describedBy } from '../FormField/describedBy'
+import '../../styles/controls.css'
 
 export interface RadioGroupProps {
   name: string
@@ -30,14 +31,18 @@ export function RadioGroup({
   required = false,
 }: RadioGroupProps) {
   return (
-    <fieldset aria-describedby={describedBy(name, hint, error)}>
+    <fieldset className="ui-group" aria-describedby={describedBy(name, hint, error)}>
       <legend>
         {legend}
         {required && <span> (required)</span>}
       </legend>
-      {hint && <p id={`${name}-hint`}>{hint}</p>}
+      {hint && (
+        <p id={`${name}-hint`} className="ui-field-hint">
+          {hint}
+        </p>
+      )}
       {options.map((option, index) => (
-        <label key={option.value}>
+        <label key={option.value} className="ui-choice">
           <input
             id={`${name}-${index}`}
             type="radio"
@@ -50,7 +55,11 @@ export function RadioGroup({
           {option.label}
         </label>
       ))}
-      {error && <p id={`${name}-error`}>{error}</p>}
+      {error && (
+        <p id={`${name}-error`} className="ui-field-error">
+          {error}
+        </p>
+      )}
     </fieldset>
   )
 }
