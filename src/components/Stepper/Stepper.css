@@ -1,0 +1,22 @@
+.ui-stepper ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2) var(--ui-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-stepper__item {
+  color: var(--ui-color-text);
+}
+
+.ui-stepper__item--upcoming {
+  color: var(--ui-color-text-muted);
+}
+
+.ui-stepper__item[aria-current='step'] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

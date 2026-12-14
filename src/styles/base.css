@@ -7,6 +7,14 @@ body {
   font-family: var(--ui-font-family);
 }
 
+/*
+ * Links use a token colour. The browser's default blue is about 1.5:1 on the dark
+ * background, which fails the 4.5:1 contrast rule.
+ */
+a {
+  color: var(--ui-color-primary);
+}
+
 :focus-visible {
   outline: 3px solid var(--ui-color-focus);
   outline-offset: 2px;

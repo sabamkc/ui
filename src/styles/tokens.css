@@ -24,6 +24,8 @@
   --ui-color-error: #b91c1c;
   --ui-color-success: #15803d;
   --ui-color-info: #0369a1;
+  /* Dims the page behind a dialog. It is not text, so it has no contrast ratio. */
+  --ui-color-overlay: rgb(15 23 42 / 0.6);
 
   --ui-radius: 0.5rem;
   --ui-space-1: 0.25rem;
@@ -46,5 +48,6 @@
     --ui-color-error: #fca5a5;
     --ui-color-success: #86efac;
     --ui-color-info: #7dd3fc;
+    --ui-color-overlay: rgb(0 0 0 / 0.7);
   }
 }

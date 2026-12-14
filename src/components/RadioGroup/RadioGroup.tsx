@@ -1,5 +1,6 @@
 import type { Option } from '../../types'
 import { describedBy } from '../FormField/describedBy'
+import '../../styles/controls.css'
 
 export interface RadioGroupProps {
   name: string
@@ -15,6 +16,9 @@ export interface RadioGroupProps {
 /**
  * Radio buttons where the user picks one option. The fieldset is named by its
  * legend, and the hint and error are linked to the fieldset.
+ *
+ * Each input has the id `${name}-${index}`, counting from 0. An error summary
+ * links to `${name}-0` to focus the first option.
  */
 export function RadioGroup({
   name,
@@ -27,15 +31,20 @@ export function RadioGroup({
   required = false,
 }: RadioGroupProps) {
   return (
-    <fieldset aria-describedby={describedBy(name, hint, error)}>
+    <fieldset className="ui-group" aria-describedby={describedBy(name, hint, error)}>
       <legend>
         {legend}
         {required && <span> (required)</span>}
       </legend>
-      {hint && <p id={`${name}-hint`}>{hint}</p>}
-      {options.map((option) => (
-        <label key={option.value}>
+      {hint && (
+        <p id={`${name}-hint`} className="ui-field-hint">
+          {hint}
+        </p>
+      )}
+      {options.map((option, index) => (
+        <label key={option.value} className="ui-choice">
           <input
+            id={`${name}-${index}`}
             type="radio"
             name={name}
             value={option.value}
@@ -46,7 +55,11 @@ export function RadioGroup({
           {option.label}
         </label>
       ))}
-      {error && <p id={`${name}-error`}>{error}</p>}
+      {error && (
+        <p id={`${name}-error`} className="ui-field-error">
+          {error}
+        </p>
+      )}
     </fieldset>
   )
 }

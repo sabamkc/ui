@@ -1,4 +1,5 @@
 import { describedBy } from '../FormField/describedBy'
+import '../../styles/controls.css'
 
 export interface CheckboxProps {
   id: string
@@ -15,16 +16,22 @@ export interface CheckboxProps {
 export function Checkbox({ id, label, checked, onChange, error }: CheckboxProps) {
   return (
     <div>
-      <input
-        id={id}
-        type="checkbox"
-        checked={checked}
-        onChange={(event) => onChange(event.target.checked)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(id, undefined, error)}
-      />
-      <label htmlFor={id}>{label}</label>
-      {error && <p id={`${id}-error`}>{error}</p>}
+      <div className="ui-choice">
+        <input
+          id={id}
+          type="checkbox"
+          checked={checked}
+          onChange={(event) => onChange(event.target.checked)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(id, undefined, error)}
+        />
+        <label htmlFor={id}>{label}</label>
+      </div>
+      {error && (
+        <p id={`${id}-error`} className="ui-field-error">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

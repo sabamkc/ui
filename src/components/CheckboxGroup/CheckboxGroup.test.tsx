@@ -11,6 +11,21 @@ const options = [
 ]
 
 describe('CheckboxGroup', () => {
+  it('gives each option an id from the name and its position', () => {
+    render(
+      <CheckboxGroup
+        name="interests"
+        legend="Interests"
+        options={options}
+        value={[]}
+        onChange={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('checkbox', { name: 'Design' })).toHaveAttribute('id', 'interests-0')
+    expect(screen.getByRole('checkbox', { name: 'Testing' })).toHaveAttribute('id', 'interests-2')
+  })
+
   it('CheckboxGroup adds a value when checked', async () => {
     const user = userEvent.setup()
     const onChange = vi.fn()

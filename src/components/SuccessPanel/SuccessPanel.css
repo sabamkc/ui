@@ -1,0 +1,12 @@
+.ui-success-panel {
+  padding: var(--ui-space-4);
+  border-radius: var(--ui-radius);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+}
+
+.ui-success-panel__title {
+  margin: 0 0 var(--ui-space-3);
+  font-size: 1.75rem;
+  color: var(--ui-color-success);
+}

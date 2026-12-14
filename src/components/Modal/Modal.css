@@ -1,0 +1,24 @@
+.ui-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--ui-space-3);
+  background: var(--ui-color-overlay);
+}
+
+.ui-modal {
+  box-sizing: border-box;
+  width: min(100%, 32rem);
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--ui-space-4);
+  border-radius: var(--ui-radius);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+}
+
+.ui-modal__title {
+  margin: 0 0 var(--ui-space-2);
+  font-size: 1.25rem;
+}

@@ -1,0 +1,31 @@
+/* 44px minimum height and width: above the 24px target size in WCAG 2.5.8. */
+.ui-button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  border: 2px solid var(--ui-color-primary);
+  border-radius: var(--ui-radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ui-button--primary {
+  background: var(--ui-color-primary);
+  color: var(--ui-color-primary-text);
+}
+
+.ui-button--secondary {
+  background: var(--ui-color-surface);
+  border-color: var(--ui-color-border);
+  color: var(--ui-color-text);
+}
+
+.ui-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+.ui-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

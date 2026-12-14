@@ -11,6 +11,21 @@ const options = [
 ]
 
 describe('RadioGroup', () => {
+  it('gives each option an id from the name and its position', () => {
+    render(
+      <RadioGroup
+        name="contact"
+        legend="Contact method"
+        options={options}
+        value={null}
+        onChange={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('radio', { name: 'Email' })).toHaveAttribute('id', 'contact-0')
+    expect(screen.getByRole('radio', { name: 'Post' })).toHaveAttribute('id', 'contact-2')
+  })
+
   it('RadioGroup accessible name is its legend', () => {
     render(
       <RadioGroup
