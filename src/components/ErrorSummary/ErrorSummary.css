@@ -1,0 +1,18 @@
+.ui-error-summary {
+  padding: var(--ui-space-3);
+  border: 2px solid var(--ui-color-error);
+  border-radius: var(--ui-radius);
+  background: var(--ui-color-surface);
+  color: var(--ui-color-text);
+}
+
+.ui-error-summary__title {
+  margin: 0 0 var(--ui-space-2);
+  font-size: 1.125rem;
+  color: var(--ui-color-error);
+}
+
+.ui-error-summary ul {
+  margin: 0;
+  padding-inline-start: var(--ui-space-3);
+}

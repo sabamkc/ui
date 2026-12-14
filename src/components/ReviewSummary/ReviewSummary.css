@@ -1,0 +1,29 @@
+.ui-review-section {
+  padding-block: var(--ui-space-3);
+  border-block-end: 1px solid var(--ui-color-border);
+}
+
+.ui-review-section__title {
+  margin: 0 0 var(--ui-space-2);
+  font-size: 1.125rem;
+}
+
+.ui-review-section dl {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: 0 0 var(--ui-space-2);
+}
+
+.ui-review-section dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  gap: var(--ui-space-2);
+}
+
+.ui-review-section dt {
+  color: var(--ui-color-text-muted);
+}
+
+.ui-review-section dd {
+  margin: 0;
+}
