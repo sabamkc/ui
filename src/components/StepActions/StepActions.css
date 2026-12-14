@@ -1,0 +1,10 @@
+.ui-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  margin-top: var(--ui-space-4);
+}
+
+.ui-step-actions > :last-child {
+  margin-inline-start: auto;
+}

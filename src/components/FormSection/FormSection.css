@@ -1,0 +1,11 @@
+.ui-form-section {
+  display: grid;
+  gap: var(--ui-space-3);
+  padding-block: var(--ui-space-4);
+  border-block-start: 1px solid var(--ui-color-border);
+}
+
+.ui-form-section__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
