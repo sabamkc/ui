@@ -17,10 +17,72 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('type', 'submit')
   })
 
-  it('loading disables the button', () => {
+  it('loading marks the button aria-disabled, not disabled', () => {
     render(<Button loading>Save</Button>)
 
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled()
+    const button = screen.getByRole('button', { name: 'Save' })
+    expect(button).toHaveAttribute('aria-disabled', 'true')
+    expect(button).toBeEnabled()
+  })
+
+  it('keeps focus when loading starts', () => {
+    const { rerender } = render(<Button>Save</Button>)
+    const button = screen.getByRole('button', { name: 'Save' })
+    button.focus()
+
+    rerender(<Button loading>Save</Button>)
+
+    expect(button).toHaveFocus()
+  })
+
+  it('does not submit a form while loading', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    render(
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          onSubmit()
+        }}
+      >
+        <Button type="submit" loading>
+          Save
+        </Button>
+      </form>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
+  it('submits a form when not loading', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    render(
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          onSubmit()
+        }}
+      >
+        <Button type="submit">Save</Button>
+      </form>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(onSubmit).toHaveBeenCalledTimes(1)
+  })
+
+  it('calls onClick when not loading', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    render(<Button onClick={onClick}>Save</Button>)
+
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    expect(onClick).toHaveBeenCalledTimes(1)
   })
 
   it('loading sets aria-busy', () => {

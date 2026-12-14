@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { describedBy } from '../FormField/describedBy'
+import { Button } from '../Button/Button'
 import { FormField } from '../FormField/FormField'
 
 export interface FileUploadProps {
@@ -58,9 +59,9 @@ export function FileUpload({
       {file && (
         <div>
           <span>{file.name}</span> <span>{`${toKilobytes(file.size)} KB`}</span>{' '}
-          <button type="button" onClick={handleRemove}>
+          <Button variant="secondary" onClick={handleRemove}>
             Remove file
-          </button>
+          </Button>
         </div>
       )}
     </FormField>
