@@ -18,6 +18,7 @@ const REQUIRED_TOKENS = [
   '--ui-color-error',
   '--ui-color-success',
   '--ui-color-info',
+  '--ui-color-overlay',
   '--ui-radius',
   '--ui-space-1',
   '--ui-space-2',
