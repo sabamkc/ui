@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import axe from 'axe-core'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { RadioGroup } from '../RadioGroup/RadioGroup'
 import { ErrorSummary } from './ErrorSummary'
 
 const errors = [
@@ -54,6 +55,29 @@ describe('ErrorSummary', () => {
 
     expect(screen.getByLabelText('Email')).toHaveFocus()
     expect(window.location.hash).toBe('')
+  })
+
+  it('links a group error to its first option', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <ErrorSummary errors={[{ fieldId: 'contact-0', message: 'Choose a contact method.' }]} />
+        <RadioGroup
+          name="contact"
+          legend="Contact method"
+          options={[
+            { value: 'email', label: 'Email' },
+            { value: 'phone', label: 'Phone' },
+          ]}
+          value={null}
+          onChange={vi.fn()}
+        />
+      </>,
+    )
+
+    await user.click(screen.getByRole('link', { name: 'Choose a contact method.' }))
+
+    expect(screen.getByRole('radio', { name: 'Email' })).toHaveFocus()
   })
 
   it('has no accessibility violations', async () => {

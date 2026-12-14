@@ -14,7 +14,8 @@ export interface CheckboxGroupProps {
 
 /**
  * Checkboxes where the user picks any number of options. The fieldset is named
- * by its legend, and the hint and error are linked to the fieldset.
+ * by its legend, and the hint and error are linked to the fieldset. Each input
+ * has the id `${name}-${index}`, counting from 0, so an error summary can link to it.
  *
  * `required` only adds the marker to the legend. A native required checkbox
  * would force every box to be ticked, so the form checks the rule itself.
@@ -36,9 +37,10 @@ export function CheckboxGroup({
         {required && <span> (required)</span>}
       </legend>
       {hint && <p id={`${name}-hint`}>{hint}</p>}
-      {options.map((option) => (
+      {options.map((option, index) => (
         <label key={option.value}>
           <input
+            id={`${name}-${index}`}
             type="checkbox"
             name={name}
             value={option.value}

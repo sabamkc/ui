@@ -15,6 +15,9 @@ export interface RadioGroupProps {
 /**
  * Radio buttons where the user picks one option. The fieldset is named by its
  * legend, and the hint and error are linked to the fieldset.
+ *
+ * Each input has the id `${name}-${index}`, counting from 0. An error summary
+ * links to `${name}-0` to focus the first option.
  */
 export function RadioGroup({
   name,
@@ -33,9 +36,10 @@ export function RadioGroup({
         {required && <span> (required)</span>}
       </legend>
       {hint && <p id={`${name}-hint`}>{hint}</p>}
-      {options.map((option) => (
+      {options.map((option, index) => (
         <label key={option.value}>
           <input
+            id={`${name}-${index}`}
             type="radio"
             name={name}
             value={option.value}
