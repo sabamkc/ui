@@ -1,0 +1,7 @@
+/* Page styles for Storybook only. The library does not set these: apps own the page. */
+body {
+  margin: 0;
+  background: var(--ui-color-bg);
+  color: var(--ui-color-text);
+  font-family: var(--ui-font-family);
+}
