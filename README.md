@@ -2,6 +2,9 @@
 
 Accessible React form components with design tokens. Built with TypeScript and tested with axe against WCAG 2.2 AA.
 
+- **Storybook:** https://sabamkc.github.io/ui/ has every component with its examples and accessibility checks.
+- **npm:** https://www.npmjs.com/package/@sabamkc/ui
+
 ## Install
 
 ```sh
