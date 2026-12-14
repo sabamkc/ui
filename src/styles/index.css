@@ -1,0 +1,7 @@
+/*
+ * The library's global CSS. Apps import it once: import '@sabamkc/ui/style.css'.
+ * Component styles arrive through the component imports, so this file adds only
+ * the tokens and the base rules.
+ */
+@import './tokens.css';
+@import './base.css';

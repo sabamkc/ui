@@ -1,11 +1,7 @@
-/* Base rules shared by every component. Import tokens.css first. */
-
-body {
-  margin: 0;
-  background: var(--ui-color-bg);
-  color: var(--ui-color-text);
-  font-family: var(--ui-font-family);
-}
+/*
+ * Base rules shared by every component. Import tokens.css first.
+ * The library sets no page styles (no body rules): the app owns the page.
+ */
 
 /*
  * Links use a token colour. The browser's default blue is about 1.5:1 on the dark
